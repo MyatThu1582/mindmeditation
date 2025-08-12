@@ -34,6 +34,10 @@
 					<line x1="14.2929" y1="14.7071" x2="18" y2="18.4142" stroke="black" stroke-width="2" stroke-linecap="round"/>
 				</svg>
 			</button>
+			<button class="menu-btn hide" id="navbarToggle" aria-label="Menu">
+				☰
+			</button>
+
 		</div>
 	</div>
 </nav>
@@ -44,23 +48,51 @@ const searchBar = document.getElementById('searchBar');
 const closeBtn = document.getElementById('searchBarClose');
 const navbar = document.getElementById('navbarMain');
 if (searchBtn && searchBar && closeBtn && navbar) {
-	searchBtn.addEventListener('click', function() {
-		searchBar.classList.add('active');
-		navbar.classList.add('search-active');
-		setTimeout(() => {
-			searchBar.querySelector('input').focus();
-		}, 300);
-	});
-	closeBtn.addEventListener('click', function() {
-		searchBar.classList.remove('active');
-		navbar.classList.remove('search-active');
-	});
-	document.addEventListener('keydown', function(e) {
-		if (e.key === 'Escape') {
-			searchBar.classList.remove('active');
-			navbar.classList.remove('search-active');
+		searchBtn.addEventListener('click', function() {
+				searchBar.classList.add('active');
+				navbar.classList.add('search-active');
+				setTimeout(() => {
+						searchBar.querySelector('input').focus();
+				}, 300);
+		});
+		closeBtn.addEventListener('click', function() {
+				searchBar.classList.remove('active');
+				navbar.classList.remove('search-active');
+		});
+		document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') {
+						searchBar.classList.remove('active');
+						navbar.classList.remove('search-active');
+				}
+		});
+}
+
+// Active menu logic
+document.addEventListener('DOMContentLoaded', function() {
+	const menuLinks = document.querySelectorAll('.navbar-menu li a');
+	const currentPath = window.location.pathname.replace(/\/index\.html$/, '/');
+	// Highlight current page on load
+	menuLinks.forEach(link => {
+		link.classList.remove('active');
+		let linkPath = link.getAttribute('href');
+		// Normalize trailing slash
+		let normalizedLink = linkPath.replace(/\/index\.html$/, '/');
+		if (
+			normalizedLink === currentPath ||
+			(normalizedLink !== '/' && currentPath.startsWith(normalizedLink))
+		) {
+			link.classList.add('active');
 		}
 	});
-}
+	// On click, set active for clicked link only
+	menuLinks.forEach(link => {
+		link.addEventListener('click', function(e) {
+			menuLinks.forEach(l => l.classList.remove('active'));
+			this.classList.add('active');
+			// If you want to prevent navigation for demo/testing, uncomment below:
+			// e.preventDefault();
+		});
+	});
+});
 </script>
     

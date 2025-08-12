@@ -955,6 +955,7 @@ body.with-navbar-padding {
 .navbar-menu > li.has-dropdown {
 	align-items: center;
 }
+/* Active menu link styles */
 .navbar-menu li a {
 	color: #141414;
 	text-decoration: none;
@@ -963,6 +964,29 @@ body.with-navbar-padding {
 	transition: color 0.2s;
 	letter-spacing: 0.5px;
 	position: relative;
+}
+
+/* Active menu link styles (JS) */
+.navbar-menu li a.active,
+.navbar-menu > li > a.active {
+	color: #d2691e !important;
+}
+.navbar-menu li a.active::after,
+.navbar-menu > li > a.active::after {
+	width: 100%;
+	left: 50%;
+	background: #d2691e;
+}
+/* Pure CSS: highlight menu link on click/focus/active */
+.navbar-menu li a:active,
+.navbar-menu li a:focus {
+	color: #d2691e !important;
+}
+.navbar-menu li a:active::after,
+.navbar-menu li a:focus::after {
+	width: 100%;
+	left: 50%;
+	background: #d2691e;
 }
 .navbar-menu li a::after {
 	content: '';
@@ -1001,6 +1025,41 @@ body.with-navbar-padding {
 	width: 14px;
 	height: 14px;
     stroke-width: 2.8;
+}
+@media (max-width: 768px) {
+    /* Keep logo + search + menu btn visible */
+    .navbar-menu {
+        position: absolute;
+        top: 70px; /* below navbar */
+        left: 0;
+        width: 100%;
+        background: #fff;
+        flex-direction: column;
+        gap: 0;
+        display: none; /* hidden by default */
+        border-top: 1px solid #ddd;
+        box-shadow: 0px 4px 6px rgba(0,0,0,0.05);
+    }
+    .navbar-menu li {
+        border-bottom: 1px solid #eee;
+    }
+    .navbar-menu li a {
+        display: block;
+        padding: 12px 20px;
+    }
+    .navbar-right {
+        gap: 10px;
+    }
+    .navbar-search {
+        padding: 0;
+    }
+    .navbar-toggle {
+        display: block;
+    }
+    /* Show menu when active */
+    .navbar-menu.active {
+        display: flex;
+    }
 }
 .footer{
     height: 130px;
@@ -1158,4 +1217,16 @@ font-size: 22px;
 }
 .text-light{
  color: white;
+}
+.hide{
+	display: none;
+}
+@media (max-width: 900px) {
+	.navbar-container{
+		padding: 0px 20px;
+	}
+	.navbar-container img{
+		height: 50px;
+		width: auto;
+	}
 }

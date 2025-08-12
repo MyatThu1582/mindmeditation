@@ -34,6 +34,30 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       }
 
+      // Active menu logic (moved from navbar.html)
+      const menuLinks = document.querySelectorAll('.navbar-menu li a');
+      const currentPath = window.location.pathname.replace(/\/index\.html$/, '/');
+      // Highlight current page on load
+      menuLinks.forEach(link => {
+        link.classList.remove('active');
+        let linkPath = link.getAttribute('href');
+        // Normalize trailing slash
+        let normalizedLink = linkPath.replace(/\/index\.html$/, '/');
+        if (
+          normalizedLink === currentPath ||
+          (normalizedLink !== '/' && currentPath.startsWith(normalizedLink))
+        ) {
+          link.classList.add('active');
+        }
+      });
+      // On click, set active for clicked link only
+      menuLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          menuLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
       // Navbar shrink on scroll logic for all pages
       function handleNavbarShrink() {
         if (!navbar) return;
