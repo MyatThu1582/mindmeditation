@@ -1,0 +1,65 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://mindmeditation.org/wp-content/uploads/2018/12/logo1-Copy-1.png" type="image/x-icon">
+    <title>Contact Us - Mindmeditation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="banner-bar">
+        <div class="banner-left">Contact Us</div>
+        <div class="banner-right"><a href="/" class="link">Home</a> / Contact Us</div>
+    </div>
+    <div class="contact-content">
+        <p>Feel free to contact us if you have any questions.</p>
+        <p>တရားရှုမှတ်နည်းများနှင့် ပတ်သက်၍မေးမြန်းလိုပါက အောက်ပါဖုန်းနံပါတ်များကို ဆက်သွယ် စုံစမ်းနိုင်ပါသည်။</p>
+        <p>Ph: 09784600003, 09250879554, 09264842969</p>
+        <p>Email: mindmeditation@gmail.com</p>
+        <p>Social : <a href="https://web.facebook.com/MindMeditation.org/" target="_blank">https://web.facebook.com/MindMeditation.org/</a></p>
+    </div>
+    <div id="footer"></div>
+    <script src="/js/load-components.js"></script>
+    <script>
+        // Add padding to body for fixed navbar after navbar loads
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.body.classList.add('with-navbar-padding');
+            }, 200);
+        });
+        </script>
+        <script>
+        // Navbar shrink on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbarMain');
+            if (!navbar) return;
+            if (window.scrollY > 40) {
+                navbar.classList.add('navbar-shrink');
+                document.body.classList.add('navbar-shrink-padding');
+            } else {
+                navbar.classList.remove('navbar-shrink');
+                document.body.classList.remove('navbar-shrink-padding');
+            }
+        });
+
+        // Scroll to top button logic
+        const scrollBtn = document.getElementById('scrollToTopBtn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 200) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+        scrollBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        </script>
+</body>
+</html>

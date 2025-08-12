@@ -1,0 +1,66 @@
+
+<div class="search-bar" id="searchBar">
+	<div class="search-bar-content">
+		<input type="text" class="search-bar-input" placeholder="Type to search..." autofocus />
+		<button class="search-bar-close" id="searchBarClose" aria-label="Close Search">&times;</button>
+	</div>
+</div>
+<nav class="navbar" id="navbarMain">
+	<div class="navbar-container">
+		<div class="navbar-left">
+			<a href="/" class="navbar-logo">
+				<img src="/img/logo.jpg" alt="Logo">
+			</a>
+		</div>
+		<div class="navbar-right">
+			<ul class="navbar-menu">
+				<li><a href="/">HOME</a></li>
+				<li class="has-dropdown">
+					<a href="/meditation-methods/" class="dropdown-toggle">အခြေခံတရားရှုမှတ်နည်းများ</a>
+					<ul class="dropdown-menu">
+						<li><a href="/meditation-methods/lying/" class="sub-menu">လဲလျောင်းရှုမှတ်နည်း</a></li>
+						<li><a href="/meditation-methods/sitting" class="sub-menu">ထိုင်လျှက် ရှုမှတ်နည်း</a></li>
+						<li><a href="/meditation-methods/standing" class="sub-menu">ရပ်လျှက် ရှုမှတ်နည်း</a></li>
+						<li><a href="/meditation-methods/walking" class="sub-menu">သွား လျှက် တရားရှုမှတ်နည်း</a></li>
+					</ul>
+				</li>
+				<li><a href="/about/">ABOUT US</a></li>
+				<li><a href="/contact/">CONTACT US</a></li>
+			</ul>
+			<div class="navbar-divider"></div>
+			<button class="navbar-search" aria-label="Search" type="button">
+				<svg width="26" height="26" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="9" cy="9" r="7" stroke="black" stroke-width="2"/>
+					<line x1="14.2929" y1="14.7071" x2="18" y2="18.4142" stroke="black" stroke-width="2" stroke-linecap="round"/>
+				</svg>
+			</button>
+		</div>
+	</div>
+</nav>
+<script>
+// Search bar push-down logic
+const searchBtn = document.querySelector('.navbar-search');
+const searchBar = document.getElementById('searchBar');
+const closeBtn = document.getElementById('searchBarClose');
+const navbar = document.getElementById('navbarMain');
+if (searchBtn && searchBar && closeBtn && navbar) {
+	searchBtn.addEventListener('click', function() {
+		searchBar.classList.add('active');
+		navbar.classList.add('search-active');
+		setTimeout(() => {
+			searchBar.querySelector('input').focus();
+		}, 300);
+	});
+	closeBtn.addEventListener('click', function() {
+		searchBar.classList.remove('active');
+		navbar.classList.remove('search-active');
+	});
+	document.addEventListener('keydown', function(e) {
+		if (e.key === 'Escape') {
+			searchBar.classList.remove('active');
+			navbar.classList.remove('search-active');
+		}
+	});
+}
+</script>
+    
